@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Bilal! 🎉</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 40%, #8a2387 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 20px 0;
+      color: #333;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Extra Floating Balloons Background */
+    .balloon {
+      position: fixed;
+      bottom: -100px;
+      opacity: 0.8;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      animation: floatUp 8s infinite linear;
+      z-index: 0;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 15px;
+      background: rgba(255,255,255,0.7);
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 35px 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+    h1 { color: #8a2387; margin: 5px 0 10px 0; font-size: 26px; }
+    .subtitle { color: #666; font-size: 14px; margin-bottom: 20px; }
+
+    .step { display: none; }
+    .step.active { display: block; }
+
+    /* Form Fields */
+    label { display: block; text-align: left; font-size: 13px; font-weight: bold; color: #444; margin-top: 10px; }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    /* Quiz Styling */
+    .quiz-question-single {
+      font-size: 16px;
+      font-weight: bold;
+      color: #8a2387;
+      margin: 15px 0;
+    }
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .option-btn-stack {
+      background: #f0f2f5;
+      border: 2px solid #ddd;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .option-btn-stack.selected {
+      background: #8a2387;
+      color: white;
+      border-color: #8a2387;
+      font-weight: bold;
+    }
+
+    /* Gifts Grid (20+ Items) */
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+    .gift-option {
+      background: #f8f9fa;
+      padding: 8px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      transition: all 0.2s;
+    }
+    .gift-option.selected {
+      border-color: #8a2387;
+      background: #f9ebf9;
+      font-weight: bold;
+    }
+    .gift-icon { font-size: 18px; margin-right: 6px; }
+
+    /* Buttons */
+    .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+    button.main-btn {
+      background: #8a2387;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    button.secondary { background: #ccc; color: #333; }
+    button:hover { opacity: 0.9; }
+
+    /* Thank You Screen */
+    .thank-you-box { padding: 20px 10px; }
+    .thank-you-icon { font-size: 60px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- Multiple Animated Floating Balloons -->
+  <div class="balloon" style="width: 40px; height: 50px; background: #ff4757; left: 5%; animation-duration: 6s;"></div>
+  <div class="balloon" style="width: 50px; height: 60px; background: #2ed573; left: 15%; animation-duration: 9s; animation-delay: 1s;"></div>
+  <div class="balloon" style="width: 45px; height: 55px; background: #ffa502; left: 28%; animation-duration: 7s; animation-delay: 3s;"></div>
+  <div class="balloon" style="width: 35px; height: 45px; background: #1e90ff; left: 40%; animation-duration: 8s; animation-delay: 2s;"></div>
+  <div class="balloon" style="width: 50px; height: 65px; background: #9b59b6; left: 52%; animation-duration: 10s; animation-delay: 4s;"></div>
+  <div class="balloon" style="width: 42px; height: 52px; background: #e84393; left: 65%; animation-duration: 6.5s; animation-delay: 0.5s;"></div>
+  <div class="balloon" style="width: 48px; height: 58px; background: #00cec9; left: 78%; animation-duration: 8.5s; animation-delay: 2.5s;"></div>
+  <div class="balloon" style="width: 38px; height: 48px; background: #fdcb6e; left: 90%; animation-duration: 7.5s; animation-delay: 1.5s;"></div>
+
+  <div class="card">
+    <h1>🎂 Bilal's Birthday! 🎈</h1>
+
+    <form id="wishForm" action="https://formspree.io/f/meajbjpa" method="POST">
+      
+      <!-- STEP 1: Welcome -->
+      <div class="step active" id="step1">
+        <p class="subtitle">Welcome! Send your wishes & pick a gift for Bilal's special day.</p>
+        <button type="button" class="main-btn" onclick="nextStep(2)">Wish Me Happy Birthday 🚀</button>
+      </div>
+
+      <!-- STEP 2: Name & Wish -->
+      <div class="step" id="step2">
+        <p class="subtitle">Your Details</p>
+        <label>Your Name:</label>
+        <input type="text" id="userName" name="name" placeholder="Enter your name" required>
+
+        <label>Your Birthday Wish:</label>
+        <textarea id="userMsg" name="message" rows="3" placeholder="Write something special..." required></textarea>
+
+        <div class="btn-group">
+          <button type="button" class="main-btn secondary" onclick="nextStep(1)">Back</button>
+          <button type="button" class="main-btn" onclick="validateStep2()">Next: Start Quiz 🧠</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Question 1 -->
+      <div class="step" id="step3">
+        <p class="subtitle">Question 1 of 4</p>
+        <div class="quiz-question-single">1. How well do you know Bilal?</div>
+        <div class="options-stack">
+          <div class="option-btn-stack selected" onclick="selectQuiz(this, 'q1')">Best Friend 🤝</div>
+          <div class="option-btn-stack" onclick="selectQuiz(this, 'q1')">Good Friend 😊</div>
+          <div class="option-btn-stack" onclick="selectQuiz(this, 'q1')">Secret Admirer 🤫</div>
+        </div>
+        <input type="hidden" name="quiz_relation" id="q1" value="Best Friend 🤝">
+
+        <div class="btn-group">
+          <button type="button" class="main-btn secondary" onclick="nextStep(2)">Back</button>
+          <button type="button" class="main-btn" onclick="nextStep(4)">Next Question ➡️</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Question 2 -->
+      <div class="step" id="step4">
+        <p class="subtitle">Question 2 of 4</p>
+        <div class="quiz-question-single">2. What should Bilal do today?</div>
+        <div class="options-stack">
+          <div class="option-btn-stack selected" onclick="selectQuiz(this, 'q2')">Grand Party 🥳</div>
+          <div class="option-btn-stack" onclick="selectQuiz(this, 'q2')">Relaxing Trip 🏖️</div>
+          <div class="option-btn-stack" onclick="selectQuiz(this, 'q2')">Game All Night 🎮</div>
+        </div>
+        <input type="hidden" name="quiz_activity" id="q2" value="Grand Party 🥳">
+
+        <div class="btn-group">
+          <button type="button" class="main-btn secondary" onclick="nextStep(3)">Back</button>
+          <button type="button" class="main-btn" onclick="nextStep(5)">Next Question ➡️</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Question 3 -->
+      <div class="step" id="step5">
+        <p class="subtitle">Question 3 of 4</p>
+        <div class="quiz-question-single">3. What's Bilal's true vibe?</div>
+        <div class="options-stack">
+          <div class="option-btn-stack selected" onclick="selectQuiz(this, 'q3')">Cool & Calm 😎</div>
+          <div class="option-btn-stack" onclick="selectQuiz(this, 'q3')">Party Animal 🎉</div>
+          <div class="option-btn-stack" onclick="selectQuiz(this, 'q3')">Tech Geek 💻</div>
+        </div>
+        <input type="hidden" name="quiz_vibe" id="q3" value="Cool & Calm 😎">
+
+        <div class="btn-group">
+          <button type="button" class="main-btn secondary" onclick="nextStep(4)">Back</button>
+          <button type="button" class="main-btn" onclick="nextStep(6)">Next Question ➡️</button>
+        </div>
+      </div>
+
+      <!-- STEP 6: Question 4 -->
+      <div class="step" id="step6">
+        <p class="subtitle">Question 4 of 4</p>
+        <div class="quiz-question-single">4. What is your ultimate wish for Bilal?</div>
+        <div class="options-stack">
+          <div class="option-btn-stack selected" onclick="selectQuiz(this, 'q4')">Endless Success 🚀</div>
+          <div class="option-btn-stack" onclick="selectQuiz(this, 'q4')">Pure Happiness ❤️</div>
+          <div class="option-btn-stack" onclick="selectQuiz(this, 'q4')">Unlimited Money 💰</div>
+        </div>
+        <input type="hidden" name="quiz_wish" id="q4" value="Endless Success 🚀">
+
+        <div class="btn-group">
+          <button type="button" class="main-btn secondary" onclick="nextStep(5)">Back</button>
+          <button type="button" class="main-btn" onclick="nextStep(7)">Choose Gift 🎁</button>
+        </div>
+      </div>
+
+      <!-- STEP 7: Gifts Grid -->
+      <div class="step" id="step7">
+        <p class="subtitle">Pick a virtual gift for Bilal</p>
+        <div class="gift-grid">
+          <div class="gift-option selected" onclick="selectGift(this)"><span class="gift-icon">📱</span> iPhone 16 Pro</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">🏍️</span> Heavy Bike</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">🏎️</span> Sports Car</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">💻</span> Gaming Laptop</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">🎮</span> PlayStation 5</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">⌚</span> Apple Watch</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">🎧</span> AirPods Max</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">🎂</span> Luxury Cake</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">☕</span> Starbucks Coffee</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">🍕</span> Pizza Feast</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">🍔</span> Burger Party</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">🎟️</span> Movie Pass</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">🎵</span> Spotify Premium</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">✈️</span> World Tour Ticket</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">📸</span> DSLR Camera</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">👟</span> Sneaker Shoes</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">🕶️</span> Ray-Ban Glasses</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">🍦</span> Ice Cream Bucket</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">👑</span> Golden Crown</div>
+          <div class="gift-option" onclick="selectGift(this)"><span class="gift-icon">🎁</span> Mystery Box</div>
+        </div>
+        <input type="hidden" name="gift" id="selectedGiftInput" value="📱 iPhone 16 Pro">
+
+        <div class="btn-group">
+          <button type="button" class="main-btn secondary" onclick="nextStep(6)">Back</button>
+          <button type="submit" id="submitBtn" class="main-btn">Send Wish 🎉</button>
+        </div>
+      </div>
+
+      <!-- STEP 8: Custom Thank You Screen -->
+      <div class="step" id="step8">
+        <div class="thank-you-box">
+          <div class="thank-you-icon">🥳❤️</div>
+          <h2>Thank You So Much!</h2>
+          <p class="subtitle">Your birthday wish, quiz answers & gift have been sent to Bilal!</p>
+          <p style="font-size: 14px; color: #8a2387; font-weight: bold;">Have a wonderful day ahead! ✨</p>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <script>
+    function nextStep(stepNumber) {
+      document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+      document.getElementById('step' + stepNumber).classList.add('active');
+    }
+
+    function validateStep2() {
+      const name = document.getElementById('userName').value;
+      const msg = document.getElementById('userMsg').value;
+      if (!name || !msg) {
+        alert('Please fill in your name and wish message!');
+        return;
+      }
+      nextStep(3);
+    }
+
+    function selectQuiz(element, targetInputId) {
+      const parent = element.parentElement;
+      parent.querySelectorAll('.option-btn-stack').forEach(btn => btn.classList.remove('selected'));
+      element.classList.add('selected');
+      document.getElementById(targetInputId).value = element.innerText.trim();
+    }
+
+    function selectGift(element) {
+      document.querySelectorAll('.gift-option').forEach(el => el.classList.remove('selected'));
+      element.classList.add('selected');
+      document.getElementById('selectedGiftInput').value = element.innerText.trim();
+    }
+
+    function launchConfetti() {
+      confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+    }
+
+    // Form Submission
+    const form = document.getElementById("wishForm");
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.innerText = "Sending...";
+      submitBtn.disabled = true;
+
+      const data = new FormData(event.target);
+      fetch(event.target.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      }).then(response => {
+        if (response.ok) {
+          launchConfetti();
+          nextStep(8);
+        } else {
+          alert("Oops! There was a problem submitting your form");
+          submitBtn.innerText = "Send Wish 🎉";
+          submitBtn.disabled = false;
+        }
+      }).catch(error => {
+        alert("Oops! There was a problem submitting your form");
+        submitBtn.innerText = "Send Wish 🎉";
+        submitBtn.disabled = false;
+      });
+    });
+  </script>
+
+</body>
+</html>
